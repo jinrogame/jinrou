@@ -1009,6 +1009,383 @@
       cursor: pointer;
     }
 
+    /* SLIDE 10: 大きなQRコード */
+    .slide10-qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      width: fit-content;
+      margin: 0 auto;
+    }
+    .slide10-qr-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .slide10-qr-caption {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* SLIDE 11: 組み分けツール */
+    .grouping-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+    .grouping-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+    .grouping-toolbar-left, .grouping-toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-grp-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-grp-tool:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .btn-grp-tool--accent {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+      color: #4338ca;
+    }
+    .btn-grp-tool--accent:hover {
+      background: #e0e7ff;
+      border-color: #818cf8;
+      color: #312e81;
+    }
+    .btn-grp-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      border-radius: 8px;
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+    .btn-grp-action:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    }
+    .grp-select-inline {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .grouping-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+    }
+    .grp-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .grp-stat-pill--active { background: #dbeafe; color: #1e40af; border-color: #bfdbfe; }
+    .grp-stat-pill--absent { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .grp-stat-pill--ok { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+
+    /* CSV Drawer */
+    .csv-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .csv-textarea {
+      width: 100%;
+      height: 110px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+
+    /* Groups grid */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+    .group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .group-card.drag-target-hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+      background: #f0f9ff;
+    }
+    .group-card-header {
+      background: var(--surface-sub);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .group-card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .group-count-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .group-count-badge--full { background: #dcfce7; color: #15803d; }
+    .group-count-badge--over { background: #fee2e2; color: #b91c1c; }
+    .group-class-breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 14px;
+      background: rgba(241, 245, 249, 0.5);
+      border-bottom: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .group-tiles-list {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 120px;
+      flex: 1;
+    }
+
+    /* Member Tile */
+    .member-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    }
+    .member-tile:active { cursor: grabbing; }
+    .member-tile.is-dragging {
+      opacity: 0.4;
+      transform: scale(0.96);
+    }
+    .member-tile-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .member-drag-handle {
+      color: #94a3b8;
+      font-size: 12px;
+      cursor: grab;
+      flex-shrink: 0;
+    }
+    .member-tile-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .class-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+    .class-badge--blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .class-badge--emerald { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .class-badge--amber { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .class-badge--purple { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .class-badge--rose { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .class-badge--cyan { background: #ecfeff; color: #0e7490; border-color: #a5f3fc; }
+    .class-badge--default { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+
+    .member-tile-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .tile-move-select {
+      font-size: 11px;
+      padding: 2px 4px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-sub);
+      color: var(--text-sub);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-tile-absent {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: #dc2626;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-tile-absent:hover {
+      background: #fee2e2;
+      border-color: #f87171;
+    }
+    .btn-tile-restore {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      color: #16a34a;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-tile-restore:hover {
+      background: #dcfce7;
+      border-color: #86efac;
+    }
+
+    /* Absentee panel */
+    .absent-panel {
+      background: #fafafa;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .absent-panel.drag-target-hover {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+    .absent-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #64748b;
+    }
+    .absent-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px;
+      min-height: 48px;
+    }
+    .member-tile--absent {
+      background: #ffffff;
+      border-color: #e2e8f0;
+      opacity: 0.85;
+    }
+    .member-tile--absent .member-tile-name {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
     @media (max-width: 900px) {
       .intro-factions-grid, .cycle-steps-grid, .vs-grid, .video-demo-layout, .reveal-layout, .cycle-layout-new, .tables-layout, .finish-layout {
         grid-template-columns: 1fr;
@@ -1658,21 +2035,111 @@
             </ul>
           </div>
 
-          <div class="panel" style="display:flex;flex-direction:column;gap:14px;text-align:center;padding:26px">
-            <div style="font-size:36px">📱 ➔ 🎮</div>
-            <h3 style="font-size:18px;font-weight:800;color:var(--text)">
-              準備が整いましたら<br>ロビー画面を開いてください
+          <div class="panel" style="display:flex;flex-direction:column;gap:12px;text-align:center;padding:20px">
+            <h3 style="font-size:16.5px;font-weight:800;color:var(--text)">
+              📱 スマホでスキャンしてロビーへ参加
             </h3>
-            <p style="font-size:13px;color:var(--text-sub);line-height:1.6">
-              ホスト画面のQRコードを参加者全員でスキャンして開始します。
-            </p>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
+            <!-- 大きなQRコード -->
+            <div class="slide10-qr-box">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fjinrogame.github.io%2Fjinrou%2Fapp%2Findex.html&margin=6&color=090d18&bgcolor=ffffff" onerror="this.src='https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=https%3A%2F%2Fjinrogame.github.io%2Fjinrou%2Fapp%2Findex.html'" alt="参加用QRコード" class="slide10-qr-img">
+              <div class="slide10-qr-caption">📷 カメラアプリ等で読み取ってください</div>
+              <div style="font-size:11px;color:var(--text-muted);word-break:break-all">https://jinrogame.github.io/jinrou/app/index.html</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
               <a href="index.html" class="btn-action-main">
-                <span>🎮</span> ゲームロビーを開く
+                <span>🎮</span> ゲームロビーを開く（PC/ホスト用）
               </a>
-              <button type="button" class="btn-action-sub" onclick="goToSlide(1)">
-                <span>🔄</span> スライドを最初から見直す
+              <button type="button" class="btn-action-sub" onclick="goToSlide(11)" style="background:var(--primary-light);border-color:#bae6fd;color:var(--primary-dark);font-weight:800">
+                <span>👥</span> 最後のページ：参加メンバーの組み分けへ進む ➔
               </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: 参加メンバーの組み分け（グループ分けツール） -->
+      <section class="slide" data-index="11">
+        <div class="slide-header">
+          <span class="slide-badge">TEAM DIVISION</span>
+          <h2 class="slide-title">参加メンバーの組み分け（グループ分けツール）</h2>
+          <p class="slide-desc">CSV（名前・クラス）から10名ずつのグループを自動編成。各クラスが適度に混ざり合うよう公平に振り分けます。</p>
+        </div>
+
+        <div class="grouping-container">
+          <!-- 操作ツールバー -->
+          <div class="grouping-toolbar">
+            <div class="grouping-toolbar-left">
+              <input type="file" id="csvFileInput" accept=".csv,.txt" style="display:none">
+              <button type="button" class="btn-grp-tool" onclick="document.getElementById('csvFileInput').click()">
+                <span>📁</span> CSV読込
+              </button>
+              <button type="button" class="btn-grp-tool btn-grp-tool--accent" id="btnLoadSampleCsv">
+                <span>📝</span> サンプル読込 (35名・3クラス)
+              </button>
+              <button type="button" class="btn-grp-tool" id="btnToggleCsvDrawer">
+                <span>✏️</span> CSVテキスト編集
+              </button>
+              <div style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text-sub)">
+                1組上限:
+                <select id="selectMaxPerGroup" class="grp-select-inline">
+                  <option value="10" selected>10名（標準）</option>
+                  <option value="9">9名</option>
+                  <option value="8">8名</option>
+                  <option value="7">7名</option>
+                  <option value="6">6名</option>
+                  <option value="5">5名</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grouping-toolbar-right">
+              <button type="button" class="btn-grp-action" id="btnRunGrouping">
+                <span>🎲</span> 振り分ける
+              </button>
+              <button type="button" class="btn-grp-tool" id="btnCopyRoster" title="全グループのメンバー一覧をクリップボードにコピー">
+                <span>📋</span> 結果をコピー
+              </button>
+              <button type="button" class="btn-grp-tool" id="btnResetGrouping">
+                <span>🔄</span> 初期化
+              </button>
+            </div>
+          </div>
+
+          <!-- CSV編集ドロワー（折りたたみ） -->
+          <div class="csv-drawer" id="csvTextDrawer" style="display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:12px;font-weight:800;color:var(--text)">📝 CSV直接編集（1行に「名前,クラス」形式）:</span>
+              <button type="button" class="btn-grp-tool" id="btnApplyCsvText" style="padding:4px 10px;font-size:11.5px">💾 反映して更新</button>
+            </div>
+            <textarea class="csv-textarea" id="csvTextArea" placeholder="名前,クラス&#10;相川 翔,A組&#10;伊藤 淳,B組&#10;江口 陽菜,C組"></textarea>
+          </div>
+
+          <!-- 振り分け統計・状態バー -->
+          <div class="grouping-stats-bar" id="groupingStatsBar">
+            <span class="grp-stat-pill grp-stat-pill--active" id="statActive">参加予定: 0名</span>
+            <span class="grp-stat-pill grp-stat-pill--absent" id="statAbsent">欠席者: 0名</span>
+            <span class="grp-stat-pill" id="statGroups">グループ数: 0組</span>
+            <span class="grp-stat-pill grp-stat-pill--ok">🛡️ クラス混合ルール適用（単一クラス独占なし）</span>
+            <span id="statClassSummary" style="color:var(--text-muted);font-size:11.5px"></span>
+          </div>
+
+          <!-- グループ一覧グリッド -->
+          <div class="groups-grid" id="groupsGrid">
+            <!-- JSで動的にグループカードとタイルをレンダリング -->
+          </div>
+
+          <!-- 欠席者エリア -->
+          <div class="absent-panel" id="absentPanel">
+            <div class="absent-panel-header">
+              <span style="display:flex;align-items:center;gap:6px">
+                <span style="font-size:16px">🚫</span>
+                <b>欠席者リスト</b> (<span id="absentCount">0</span>名)
+              </span>
+              <span style="font-size:11.5px;color:var(--text-muted)">※タイルをドラッグするか「復帰」ボタンでグループに戻せます</span>
+            </div>
+            <div class="absent-tiles-grid" id="absentTilesGrid">
+              <!-- 欠席者タイルがここに入る -->
             </div>
           </div>
         </div>
@@ -1697,6 +2164,7 @@
         <button type="button" class="dot-btn" data-slide="8" title="8. 人狼陣営">8</button>
         <button type="button" class="dot-btn" data-slide="9" title="9. 市民陣営">9</button>
         <button type="button" class="dot-btn" data-slide="10" title="10. 注意点＆開始">10</button>
+        <button type="button" class="dot-btn" data-slide="11" title="11. 組み分け">11</button>
       </nav>
 
       <div class="kbd-guide">
@@ -1710,7 +2178,7 @@
   </div>
 
   <script>
-    const TOTAL_SLIDES = 10;
+    const TOTAL_SLIDES = 11;
     let currentSlide = 1;
 
     const slides = document.querySelectorAll('.slide');
@@ -1879,6 +2347,544 @@
       ? parseInt(initHashMatch[1], 10)
       : 1;
     updateSlide(initialSlide);
+
+    window.addEventListener('hashchange', () => {
+      const match = location.hash.match(/#(\d+)/);
+      if (match) {
+        const idx = parseInt(match[1], 10);
+        if (idx >= 1 && idx <= TOTAL_SLIDES && idx !== currentSlide) {
+          updateSlide(idx);
+        }
+      }
+    });
+
+    // ==========================================
+    // SLIDE 11: 参加メンバー組み分け（グループ分け）ツール
+    // ==========================================
+    const DEFAULT_SAMPLE_CSV = `名前,クラス
+相川 翔,A組
+伊藤 淳,B組
+上田 健,A組
+江口 陽菜,C組
+太田 悠真,B組
+加藤 葵,A組
+木村 拓也,C組
+久保 裕介,B組
+小林 桜,A組
+近藤 蓮,C組
+斉藤 結衣,B組
+佐々木 大和,A組
+清水 颯太,C組
+菅原 奏,B組
+杉山 陸,A組
+関 楓,C組
+高橋 涼太,B組
+武田 芽衣,A組
+千葉 颯,C組
+土屋 翔太,B組
+内藤 凛,A組
+中島 翼,C組
+西村 蒼,B組
+野口 優奈,A組
+長谷川 暖,C組
+服部 拓海,B組
+原田 美月,A組
+平野 陽太,C組
+福田 莉子,B組
+星野 樹,A組
+松田 遥,C組
+三浦 隼人,B組
+村上 心春,A組
+森 奏汰,C組
+安田 湊,A組`;
+
+    let groupMembers = [];
+    let allocatedGroups = [];
+
+    const CLASS_PALETTES = [
+      'class-badge--blue',
+      'class-badge--emerald',
+      'class-badge--amber',
+      'class-badge--purple',
+      'class-badge--rose',
+      'class-badge--cyan'
+    ];
+    const classColorCache = {};
+
+    function getClassBadgeClass(cls) {
+      if (!cls) return 'class-badge--default';
+      if (!classColorCache[cls]) {
+        const idx = Object.keys(classColorCache).length % CLASS_PALETTES.length;
+        classColorCache[cls] = CLASS_PALETTES[idx];
+      }
+      return classColorCache[cls];
+    }
+
+    function parseMemberCsv(text) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+      if (lines.length === 0) return [];
+      const members = [];
+      let startIndex = 0;
+      const firstCols = lines[0].split(/[,\t]+/).map(c => c.trim().replace(/^["']|["']$/g, ''));
+      if (firstCols.some(c => /名前|氏名|name|クラス|class|組/i.test(c))) {
+        startIndex = 1;
+      }
+      for (let i = startIndex; i < lines.length; i++) {
+        const rawCols = lines[i].split(/[,\t]+/).map(c => c.trim().replace(/^["']|["']$/g, ''));
+        if (rawCols.length >= 2 && rawCols[0]) {
+          members.push({
+            id: 'm_' + (members.length + 1) + '_' + Math.random().toString(36).substring(2, 6),
+            name: rawCols[0],
+            className: rawCols[1] || '未設定',
+            isAbsent: false,
+            groupId: null
+          });
+        } else if (rawCols.length === 1 && rawCols[0]) {
+          members.push({
+            id: 'm_' + (members.length + 1) + '_' + Math.random().toString(36).substring(2, 6),
+            name: rawCols[0],
+            className: '共通',
+            isAbsent: false,
+            groupId: null
+          });
+        }
+      }
+      return members;
+    }
+
+    function allocateGroupsCore(members, maxPerGroup) {
+      const active = members.filter(m => !m.isAbsent);
+      if (active.length === 0) return [];
+
+      const numGroups = Math.max(1, Math.ceil(active.length / maxPerGroup));
+      const groups = Array.from({ length: numGroups }, (_, i) => ({
+        id: 'group_' + (i + 1),
+        index: i + 1,
+        name: 'グループ ' + (i + 1),
+        members: []
+      }));
+
+      // Group by class
+      const classMap = {};
+      active.forEach(m => {
+        const cls = m.className || '未設定';
+        if (!classMap[cls]) classMap[cls] = [];
+        classMap[cls].push(m);
+      });
+
+      // Shuffle within class
+      Object.keys(classMap).forEach(cls => {
+        classMap[cls].sort(() => Math.random() - 0.5);
+      });
+
+      // Sort classes by count descending
+      const sortedClasses = Object.keys(classMap).sort((a, b) => classMap[b].length - classMap[a].length);
+
+      // Distribute members greedily to balance class representation
+      sortedClasses.forEach(cls => {
+        const classMembers = classMap[cls];
+        classMembers.forEach(member => {
+          let availableGroups = groups.filter(g => g.members.length < maxPerGroup);
+          if (availableGroups.length === 0) availableGroups = groups;
+          // Sort by fewest of this class, then fewest total
+          availableGroups.sort((gA, gB) => {
+            const countA = gA.members.filter(m => m.className === cls).length;
+            const countB = gB.members.filter(m => m.className === cls).length;
+            if (countA !== countB) return countA - countB;
+            return gA.members.length - gB.members.length;
+          });
+          member.groupId = availableGroups[0].id;
+          availableGroups[0].members.push(member);
+        });
+      });
+
+      // Enforce rule: No group has only 1 class (if numGroups > 1 and total unique classes > 1)
+      const uniqueClassesCount = sortedClasses.length;
+      if (numGroups > 1 && uniqueClassesCount > 1) {
+        for (const g of groups) {
+          if (g.members.length > 1) {
+            const gClasses = new Set(g.members.map(m => m.className));
+            if (gClasses.size === 1) {
+              const soleClass = [...gClasses][0];
+              for (const otherG of groups) {
+                if (otherG.id === g.id) continue;
+                const otherDiffIdx = otherG.members.findIndex(m => m.className !== soleClass);
+                if (otherDiffIdx !== -1) {
+                  const diffMember = otherG.members[otherDiffIdx];
+                  const soleMember = g.members.pop();
+                  diffMember.groupId = g.id;
+                  soleMember.groupId = otherG.id;
+                  g.members.push(diffMember);
+                  otherG.members[otherDiffIdx] = soleMember;
+                  break;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      return groups;
+    }
+
+    function renderGroupingUI() {
+      const activeMembers = groupMembers.filter(m => !m.isAbsent);
+      const absentMembers = groupMembers.filter(m => m.isAbsent);
+      const statActiveEl = document.getElementById('statActive');
+      const statAbsentEl = document.getElementById('statAbsent');
+      const statGroupsEl = document.getElementById('statGroups');
+      const statSummaryEl = document.getElementById('statClassSummary');
+      const absentCountEl = document.getElementById('absentCount');
+
+      if (statActiveEl) statActiveEl.textContent = `参加予定: ${activeMembers.length}名`;
+      if (statAbsentEl) statAbsentEl.textContent = `欠席者: ${absentMembers.length}名`;
+      if (statGroupsEl) statGroupsEl.textContent = `グループ数: ${allocatedGroups.length}組`;
+      if (absentCountEl) absentCountEl.textContent = String(absentMembers.length);
+
+      // Class summary
+      const classCounts = {};
+      groupMembers.forEach(m => {
+        classCounts[m.className] = (classCounts[m.className] || 0) + 1;
+      });
+      const summaryText = Object.entries(classCounts)
+        .map(([cls, count]) => `${cls}: ${count}名`)
+        .join(' / ');
+      if (statSummaryEl) statSummaryEl.textContent = summaryText ? `(${summaryText})` : '';
+
+      // Render Groups
+      const groupsGrid = document.getElementById('groupsGrid');
+      if (groupsGrid) {
+        if (allocatedGroups.length === 0) {
+          groupsGrid.innerHTML = `
+            <div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--text-muted);background:var(--surface);border:1px dashed var(--border-strong);border-radius:12px">
+              <div style="font-size:28px;margin-bottom:6px">👥</div>
+              <div style="font-weight:700">メンバーを登録後、「🎲 振り分ける」ボタンを押してください</div>
+              <div style="font-size:12px;margin-top:4px">上の「📝 サンプル読込」で35名分のテストデータをすぐに読み込めます</div>
+            </div>`;
+        } else {
+          groupsGrid.innerHTML = allocatedGroups.map(group => {
+            const count = group.members.length;
+            const maxVal = parseInt(document.getElementById('selectMaxPerGroup')?.value || '10', 10);
+            let badgeClass = 'group-count-badge';
+            if (count === maxVal) badgeClass += ' group-count-badge--full';
+            else if (count > maxVal) badgeClass += ' group-count-badge--over';
+
+            // Class breakdown in group
+            const gClasses = {};
+            group.members.forEach(m => { gClasses[m.className] = (gClasses[m.className] || 0) + 1; });
+            const breakdownHtml = Object.entries(gClasses).map(([cls, cnt]) => `
+              <span class="class-badge ${getClassBadgeClass(cls)}">${cls}: ${cnt}名</span>
+            `).join('');
+
+            const tilesHtml = group.members.map(member => createMemberTileHtml(member)).join('');
+
+            return `
+              <div class="group-card" data-group-id="${group.id}">
+                <div class="group-card-header">
+                  <div class="group-card-title">
+                    <span>🐺</span> <b>${group.name}</b>
+                  </div>
+                  <span class="${badgeClass}">${count} / ${maxVal}名</span>
+                </div>
+                <div class="group-class-breakdown">
+                  ${breakdownHtml || '<span style="color:#94a3b8">なし</span>'}
+                </div>
+                <div class="group-tiles-list" data-group-id="${group.id}">
+                  ${tilesHtml || '<div style="color:#94a3b8;font-size:12px;text-align:center;padding:16px">メンバーなし（ドラッグまたは移動で追加）</div>'}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // Render Absentees
+      const absentGrid = document.getElementById('absentTilesGrid');
+      if (absentGrid) {
+        if (absentMembers.length === 0) {
+          absentGrid.innerHTML = `<div style="grid-column:1/-1;font-size:12px;color:#94a3b8;padding:8px">現在、欠席者はいません。各タイルの「欠席」ボタンを押すか、ここにドラッグすると移動します。</div>`;
+        } else {
+          absentGrid.innerHTML = absentMembers.map(member => createAbsentTileHtml(member)).join('');
+        }
+      }
+
+      attachDragAndDropHandlers();
+    }
+
+    function createMemberTileHtml(member) {
+      const otherGroupOptions = allocatedGroups.map(g => {
+        if (g.id === member.groupId) return '';
+        return `<option value="${g.id}">${g.name}</option>`;
+      }).join('');
+
+      return `
+        <div class="member-tile" draggable="true" data-member-id="${member.id}">
+          <div class="member-tile-left">
+            <span class="member-drag-handle" title="ドラッグして別グループへ移動">⠿</span>
+            <span class="class-badge ${getClassBadgeClass(member.className)}">${member.className}</span>
+            <span class="member-tile-name" title="${member.name}">${member.name}</span>
+          </div>
+          <div class="member-tile-actions">
+            <select class="tile-move-select" onchange="handleTileSelectMove('${member.id}', this.value)" title="移動先を選択">
+              <option value="">移動...</option>
+              ${otherGroupOptions}
+              <option value="absent">🚫 欠席</option>
+            </select>
+            <button type="button" class="btn-tile-absent" onclick="handleTileSetAbsent('${member.id}')" title="欠席者へ移動">欠席</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function createAbsentTileHtml(member) {
+      const groupOptions = allocatedGroups.map(g => `<option value="${g.id}">${g.name}</option>`).join('');
+      return `
+        <div class="member-tile member-tile--absent" draggable="true" data-member-id="${member.id}">
+          <div class="member-tile-left">
+            <span class="member-drag-handle" title="ドラッグしてグループへ復帰">⠿</span>
+            <span class="class-badge ${getClassBadgeClass(member.className)}">${member.className}</span>
+            <span class="member-tile-name" title="${member.name}">${member.name}</span>
+          </div>
+          <div class="member-tile-actions">
+            <button type="button" class="btn-tile-restore" onclick="handleTileRestore('${member.id}')" title="空きのあるグループへ復帰">復帰</button>
+            <select class="tile-move-select" onchange="handleTileSelectMove('${member.id}', this.value)" title="復帰先を選択">
+              <option value="">復帰先...</option>
+              ${groupOptions}
+            </select>
+          </div>
+        </div>
+      `;
+    }
+
+    let draggedMemberId = null;
+
+    function attachDragAndDropHandlers() {
+      const tiles = document.querySelectorAll('.member-tile');
+      tiles.forEach(tile => {
+        tile.addEventListener('dragstart', (e) => {
+          draggedMemberId = tile.dataset.memberId;
+          tile.classList.add('is-dragging');
+          e.dataTransfer.setData('text/plain', draggedMemberId);
+          e.dataTransfer.effectAllowed = 'move';
+        });
+        tile.addEventListener('dragend', () => {
+          tile.classList.remove('is-dragging');
+          draggedMemberId = null;
+          document.querySelectorAll('.drag-target-hover').forEach(el => el.classList.remove('drag-target-hover'));
+        });
+      });
+
+      // Group Drop Targets
+      const groupCards = document.querySelectorAll('.group-card, .group-tiles-list');
+      groupCards.forEach(target => {
+        target.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          const card = target.closest('.group-card');
+          if (card) card.classList.add('drag-target-hover');
+        });
+        target.addEventListener('dragleave', (e) => {
+          const card = target.closest('.group-card');
+          if (card && !card.contains(e.relatedTarget)) {
+            card.classList.remove('drag-target-hover');
+          }
+        });
+        target.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const card = target.closest('.group-card');
+          if (card) card.classList.remove('drag-target-hover');
+          const targetGroupId = target.dataset.groupId || card?.dataset.groupId;
+          const memberId = e.dataTransfer.getData('text/plain') || draggedMemberId;
+          if (memberId && targetGroupId) {
+            moveMemberToGroup(memberId, targetGroupId);
+          }
+        });
+      });
+
+      // Absent Panel Drop Target
+      const absentPanel = document.getElementById('absentPanel');
+      if (absentPanel) {
+        absentPanel.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          absentPanel.classList.add('drag-target-hover');
+        });
+        absentPanel.addEventListener('dragleave', (e) => {
+          if (!absentPanel.contains(e.relatedTarget)) {
+            absentPanel.classList.remove('drag-target-hover');
+          }
+        });
+        absentPanel.addEventListener('drop', (e) => {
+          e.preventDefault();
+          absentPanel.classList.remove('drag-target-hover');
+          const memberId = e.dataTransfer.getData('text/plain') || draggedMemberId;
+          if (memberId) {
+            setMemberAbsent(memberId, true);
+          }
+        });
+      }
+    }
+
+    function moveMemberToGroup(memberId, targetGroupId) {
+      const member = groupMembers.find(m => m.id === memberId);
+      if (!member) return;
+
+      // Remove from old group
+      allocatedGroups.forEach(g => {
+        g.members = g.members.filter(m => m.id !== memberId);
+      });
+
+      if (targetGroupId === 'absent') {
+        member.isAbsent = true;
+        member.groupId = null;
+      } else {
+        member.isAbsent = false;
+        member.groupId = targetGroupId;
+        const targetGroup = allocatedGroups.find(g => g.id === targetGroupId);
+        if (targetGroup) targetGroup.members.push(member);
+      }
+      renderGroupingUI();
+    }
+
+    function setMemberAbsent(memberId, isAbsent) {
+      const member = groupMembers.find(m => m.id === memberId);
+      if (!member) return;
+      member.isAbsent = isAbsent;
+      allocatedGroups.forEach(g => {
+        g.members = g.members.filter(m => m.id !== memberId);
+      });
+      if (!isAbsent) {
+        restoreMemberToBestGroup(member);
+      } else {
+        member.groupId = null;
+      }
+      renderGroupingUI();
+    }
+
+    function restoreMemberToBestGroup(member) {
+      member.isAbsent = false;
+      const maxVal = parseInt(document.getElementById('selectMaxPerGroup')?.value || '10', 10);
+      let target = allocatedGroups.find(g => g.members.length < maxVal);
+      if (!target && allocatedGroups.length > 0) {
+        target = [...allocatedGroups].sort((a, b) => a.members.length - b.members.length)[0];
+      }
+      if (target) {
+        member.groupId = target.id;
+        target.members.push(member);
+      } else {
+        member.groupId = null;
+      }
+    }
+
+    window.handleTileSelectMove = function(memberId, targetVal) {
+      if (!targetVal) return;
+      if (targetVal === 'absent') {
+        setMemberAbsent(memberId, true);
+      } else {
+        moveMemberToGroup(memberId, targetVal);
+      }
+    };
+
+    window.handleTileSetAbsent = function(memberId) {
+      setMemberAbsent(memberId, true);
+    };
+
+    window.handleTileRestore = function(memberId) {
+      setMemberAbsent(memberId, false);
+    };
+
+    function runGrouping() {
+      const maxPerGroup = parseInt(document.getElementById('selectMaxPerGroup')?.value || '10', 10);
+      allocatedGroups = allocateGroupsCore(groupMembers, maxPerGroup);
+      renderGroupingUI();
+    }
+
+    function loadCsvData(csvText) {
+      const parsed = parseMemberCsv(csvText);
+      if (parsed.length === 0) {
+        alert('CSVデータからメンバーを読み取れませんでした。「名前,クラス」形式で入力してください。');
+        return;
+      }
+      groupMembers = parsed;
+      const textarea = document.getElementById('csvTextArea');
+      if (textarea) textarea.value = csvText.trim();
+      runGrouping();
+    }
+
+    function copyRosterToClipboard() {
+      if (allocatedGroups.length === 0) {
+        alert('振り分け結果がまだありません。「🎲 振り分ける」ボタンを押してください。');
+        return;
+      }
+      let text = '【人狼ゲーム 組み分け結果】\\n\\n';
+      allocatedGroups.forEach(g => {
+        text += `■ ${g.name} (${g.members.length}名)\\n`;
+        g.members.forEach(m => {
+          text += `  ・${m.name} (${m.className})\\n`;
+        });
+        text += '\\n';
+      });
+
+      const absent = groupMembers.filter(m => m.isAbsent);
+      if (absent.length > 0) {
+        text += `■ 欠席者 (${absent.length}名)\\n`;
+        absent.forEach(m => {
+          text += `  ・${m.name} (${m.className})\\n`;
+        });
+      }
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btnCopyRoster');
+        if (btn) {
+          const original = btn.innerHTML;
+          btn.innerHTML = '<span>✅</span> コピー完了！';
+          setTimeout(() => { btn.innerHTML = original; }, 2000);
+        }
+      }).catch(() => {
+        alert('クリップボードへのコピーに失敗しました。');
+      });
+    }
+
+    // Event Listeners for Grouping Tool
+    document.getElementById('btnRunGrouping')?.addEventListener('click', runGrouping);
+    document.getElementById('btnLoadSampleCsv')?.addEventListener('click', () => {
+      loadCsvData(DEFAULT_SAMPLE_CSV);
+    });
+    document.getElementById('btnResetGrouping')?.addEventListener('click', () => {
+      loadCsvData(DEFAULT_SAMPLE_CSV);
+    });
+    document.getElementById('btnCopyRoster')?.addEventListener('click', copyRosterToClipboard);
+
+    document.getElementById('selectMaxPerGroup')?.addEventListener('change', () => {
+      if (groupMembers.length > 0) runGrouping();
+    });
+
+    document.getElementById('btnToggleCsvDrawer')?.addEventListener('click', () => {
+      const drawer = document.getElementById('csvTextDrawer');
+      if (drawer) drawer.style.display = (drawer.style.display === 'none') ? 'flex' : 'none';
+    });
+
+    document.getElementById('btnApplyCsvText')?.addEventListener('click', () => {
+      const text = document.getElementById('csvTextArea')?.value || '';
+      loadCsvData(text);
+      const drawer = document.getElementById('csvTextDrawer');
+      if (drawer) drawer.style.display = 'none';
+    });
+
+    document.getElementById('csvFileInput')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        const content = evt.target.result;
+        loadCsvData(content);
+      };
+      reader.readAsText(file, 'utf-8');
+      e.target.value = '';
+    });
+
+    // Auto-init sample data on load
+    loadCsvData(DEFAULT_SAMPLE_CSV);
   </script>
 </body>
 </html>
